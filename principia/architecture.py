@@ -205,25 +205,34 @@ class PrincipiaAgent(nn.Module):
 
         if self.recursion is not None:
             x_proj = torch.tanh(self.connectome.W_in(x))
-            m_fn = self.attractor.retrieve if self.attractor is not None else None
+            m_fn = (
+                self.attractor.retrieve
+                if (self.attractor is not None and self.cfg.attractor_mode == "per_step")
+                else None
+            )
+            sm_arg = None if self.cfg.self_model_decoupled else self.self_model
             h_next, rec_info = self.recursion(
                 z0=h_next,
                 x_proj=x_proj,
                 m_fn=m_fn,
-                self_model=self.self_model,
+                self_model=sm_arg,
                 budget_steps=budget_steps,
             )
             self_preds = rec_info.get("self_preds")
             mem_info = rec_info.get("memory_info", {})
         else:
-            if self.attractor is not None:
+            if self.attractor is not None and self.cfg.attractor_mode == "per_step":
                 h_next, mem_info = self.attractor.retrieve(h_next)
-            if self.self_model is not None:
+            if self.self_model is not None and not self.cfg.self_model_decoupled:
                 nov = mem_info.get("novelty")
                 self_preds = self.self_model(h_next, h, mem_novelty=nov, osc_R=osc_R)
 
         # 6. Output heads
         logits = self.policy_head(h_next)
+        if self.self_model is not None and self.cfg.self_model_decoupled:
+            nov = mem_info.get("novelty")
+            self_preds = self.self_model(h_next.detach(), h.detach(), mem_novelty=nov, osc_R=osc_R)
+            self_preds["logit_confidence"] = self.self_model.calibrate_from_logits(logits, h_next, h)
         next_state = PrincipiaStepState(h=h_next, theta=theta, delay_buffer=next_buf, h_prev=h)
 
         aux: dict[str, Any] = {}
@@ -268,6 +277,21 @@ class PrincipiaAgent(nn.Module):
             if t > 0 and self.self_model is not None and last_aux.get("self_preds") is not None:
                 self_losses.append(self.self_model.self_model_loss(last_aux["self_preds"], state.h))
             last_aux = aux
+
+        if self.attractor is not None and self.cfg.attractor_mode == "post_integration":
+            h_refined, att_info = self.attractor.retrieve(state.h)
+            state = PrincipiaStepState(h=h_refined, theta=state.theta, delay_buffer=state.delay_buffer, h_prev=state.h)
+            logits_final = self.policy_head(h_refined)
+            if return_all_steps:
+                logits_seq[-1] = logits_final
+            else:
+                logits_seq[-1] = logits_final
+            last_aux["memory_info"] = att_info
+            if self.self_model is not None and self.cfg.self_model_decoupled:
+                last_aux["self_preds"] = self.self_model(h_refined.detach(), state.h_prev.detach())
+                last_aux["self_preds"]["logit_confidence"] = self.self_model.calibrate_from_logits(
+                    logits_final, h_refined, state.h_prev
+                )
 
         out = torch.stack(logits_seq, dim=1) if return_all_steps else logits_seq[-1]
         info: dict[str, Any] = {

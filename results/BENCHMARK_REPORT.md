@@ -15,6 +15,9 @@ Negative, null, and inconclusive outcomes are preserved transparently.
 | `H8_continual_plasticity` | Inconclusive | False | diff=+0.0130 CI95=[-0.0362, +0.0622] d=0.33 p=0.5039 |
 | `H9_edge_compression_parity` | Verified | True | {"edge_vs_micro": {"n": 5, "mean_diff": 0.08333333333333334, "std_diff": 0.06421264586426016, "ci95_low": 0.003602802734 |
 | `H10_unified_ablations` | Negative | False | {"micro_vs_gru": {"n": 5, "mean_diff": -0.037500000000000006, "std_diff": 0.05965758776365148, "ci95_low": -0.1115746789 |
+| `H3_v2_post_integration_attractor` | Negative | False | diff=-0.0675 CI95=[-0.1298, -0.0052] d=-1.34 p=0.0397 |
+| `H4_v2_decoupled_calibrated_telos` | Negative | False | {"ece_reduction": {"n": 5, "mean_diff": -0.6538401182131335, "std_diff": 0.10257343374140432, "ci95_low": -0.78120185806 |
+| `H5_v2_norm_preserving_recovery` | Verified | True | diff=+0.0770 CI95=[+0.0187, +0.1353] d=1.64 p=0.02149 |
 
 ## Detailed Per-Experiment JSON Summaries
 
@@ -873,5 +876,96 @@ Negative, null, and inconclusive outcomes are preserved transparently.
     }
   },
   "mapper_expert_clean": 0.4791666666666667
+}
+```
+
+### H3_v2_post_integration_attractor
+```json
+{
+  "post_integration_attractor": {
+    "n": 5,
+    "mean": 0.6441666666666667,
+    "std": 0.05250661334007789,
+    "min": 0.5625,
+    "max": 0.7083333333333334,
+    "ci95_low": 0.5789710952146865,
+    "ci95_high": 0.7093622381186468
+  },
+  "no_attractor": {
+    "n": 5,
+    "mean": 0.7116666666666667,
+    "std": 0.03577029338555792,
+    "min": 0.6625,
+    "max": 0.75,
+    "ci95_low": 0.6672519811646331,
+    "ci95_high": 0.7560813521687002
+  }
+}
+```
+
+### H4_v2_decoupled_calibrated_telos
+```json
+{
+  "telos_v2_ece": {
+    "n": 5,
+    "mean": 0.7172314502434297,
+    "std": 0.10097679179917989,
+    "min": 0.587684001434933,
+    "max": 0.8198708965019746,
+    "ci95_low": 0.5918522032122709,
+    "ci95_high": 0.8426106972745885
+  },
+  "baseline_ece": {
+    "n": 5,
+    "mean": 0.06339133203029633,
+    "std": 0.018752379161561476,
+    "min": 0.03941899917342448,
+    "max": 0.0862608473409306,
+    "ci95_low": 0.040107177944718964,
+    "ci95_high": 0.0866754861158737
+  },
+  "telos_v2_auroc": {
+    "n": 5,
+    "mean": 0.5,
+    "std": 0.0,
+    "min": 0.5,
+    "max": 0.5,
+    "ci95_low": 0.5,
+    "ci95_high": 0.5
+  },
+  "baseline_auroc": {
+    "n": 5,
+    "mean": 0.9158848932533145,
+    "std": 0.038127203750225554,
+    "min": 0.855713533438652,
+    "max": 0.9595015576323987,
+    "ci95_low": 0.8685437170044799,
+    "ci95_high": 0.9632260695021491
+  },
+  "relative_ece_reduction": -10.314345783121368
+}
+```
+
+### H5_v2_norm_preserving_recovery
+```json
+{
+  "norm_preserving_post_damage": {
+    "n": 5,
+    "mean": 0.758,
+    "std": 0.08205181289892378,
+    "min": 0.63,
+    "max": 0.83,
+    "ci95_low": 0.6561192179360551,
+    "ci95_high": 0.8598807820639449
+  },
+  "unregulated_post_damage": {
+    "n": 5,
+    "mean": 0.681,
+    "std": 0.08862843787408195,
+    "min": 0.58,
+    "max": 0.8,
+    "ci95_low": 0.5709532594747135,
+    "ci95_high": 0.7910467405252866
+  }
 }
 ```

@@ -35,6 +35,33 @@ class HomeostaticRegulator(nn.Module):
             self.rho_param = None
         self.register_buffer("ema_activity", torch.full((n_neurons,), float(target_activity), dtype=torch.float32))
         self.register_buffer("ema_var", torch.ones(n_neurons, dtype=torch.float32) * 0.1)
+        self.register_buffer("healthy_row_norm", torch.ones(n_neurons, dtype=torch.float32))
+        self.register_buffer("healthy_captured", torch.tensor(0, dtype=torch.int64))
+
+    @torch.no_grad()
+    def capture_healthy_baseline(self, h: torch.Tensor, connectome: Any) -> None:
+        """Record pre-damage per-neuron activity and effective row norms for bounded recovery."""
+        self.ema_activity.copy_(h.abs().mean(dim=0).clamp_min(1e-3))
+        w_eff = connectome.effective_weights()
+        self.healthy_row_norm.copy_(torch.linalg.norm(w_eff, dim=1).clamp_min(1e-3))
+        self.healthy_captured.fill_(1)
+
+    @torch.no_grad()
+    def apply_norm_preserving_recovery(
+        self,
+        h: torch.Tensor,
+        connectome: Any,
+        rate: float = 0.25,
+    ) -> dict[str, float]:
+        """Recover post-lesion drive toward captured healthy row norms without runaway saturation."""
+        w_eff = connectome.effective_weights()
+        cur_norm = torch.linalg.norm(w_eff, dim=1).clamp_min(1e-4)
+        target_norm = self.healthy_row_norm if int(self.healthy_captured.item()) == 1 else torch.ones_like(cur_norm)
+        ratio = (target_norm / cur_norm).clamp(0.85, 1.35)
+        scale = 1.0 + rate * (ratio - 1.0)
+        scale = torch.where(connectome.active_mask > 0.5, scale, torch.ones_like(scale))
+        connectome.W_rec.data.mul_(scale[:, None]).clamp_(-2.5, 2.5)
+        return {"mean_recovery_scale": float(scale.mean().item()), "max_scale": float(scale.max().item())}
 
     def target_rho(self) -> torch.Tensor:
         if self.rho_param is not None:

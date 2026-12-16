@@ -201,3 +201,24 @@ def test_deterministic_reproducibility_and_baselines():
         b = build_matched_baseline(bkind, 10, 4, a1.parameter_count())
         bo, _ = b.forward_sequence(x)
         assert bo.shape == (2, 4)
+
+
+def test_v02_post_integration_decoupled_self_model_and_norm_recovery():
+    cfg = PrincipiaConfig(
+        input_dim=10, hidden_dim=20, output_dim=4, seed=17,
+        use_attractors=True, attractor_slots=8, attractor_mode="post_integration",
+        use_recursion=True, max_recursion_depth=2, use_self_model=True,
+        self_model_decoupled=True, use_homeostasis=True,
+    )
+    ag = PrincipiaAgent(cfg)
+    x = torch.randn(4, 5, 10)
+    logits, info = ag.forward_sequence(x)
+    assert logits.shape == (4, 4)
+    sp = info["last_aux"]["self_preds"]
+    assert "logit_confidence" in sp
+    assert ((sp["logit_confidence"] >= 0.0) & (sp["logit_confidence"] <= 1.0)).all()
+
+    ag.homeostasis.capture_healthy_baseline(info["final_state"].h, ag.connectome)
+    ag.connectome.lesion_edges(0.35, seed=17)
+    rec = ag.homeostasis.apply_norm_preserving_recovery(info["final_state"].h, ag.connectome, rate=0.3)
+    assert 0.85 <= rec["mean_recovery_scale"] <= 1.35

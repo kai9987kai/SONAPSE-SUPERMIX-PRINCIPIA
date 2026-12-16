@@ -44,6 +44,9 @@ Full machine-readable receipts live in [results/registry.jsonl](results/registry
 | **H8** Continual adaptive plasticity | `Inconclusive` | `hypothesis_supported = false` | Backward transfer `-9.6 pp` (adaptive) vs `-10.9 pp` (static), `p = 0.504`. |
 | **H9** `PRINCIPIA-EDGE` & C99 parity | **`Verified`** | **`hypothesis_supported = true`** | `PRINCIPIA-EDGE` FP32 (`1,148,852 B` = `1.10 MB`), INT8 (`547,008 B`), `MICRO` (`70,544 B`), `PICO` INT4 (`17,612 B`, `27.1%` GridWorld), `NANO` INT4 (`4,108 B`, `0.0%` collapse); **`100%` (12/12) C99 action parity** (`max |Δlogit| <= 1.34e-7`). |
 | **H10** Low-budget GridWorld ablations | `Negative` | `hypothesis_supported = false` | At 96 training episodes, `matched_mlp` (`19.2%`) and `EDGE` (`14.2%`) beat `MICRO` (`5.8%`) and `GRU` (`9.6%`); `MapperExpert` (`47.9%`) outperformed all learned agents. |
+| **H5_v2** Norm-preserving homeostatic recovery | **`Verified`** | **`hypothesis_supported = true`** | Captured-baseline norm-preserving recovery reached **`75.8% ± 8.2%`** post-damage vs `68.1% ± 8.9%` unregulated (`+7.7 pp`, up from `36.8%` in v0.1.0). |
+| **H3_v2** Post-integration attractor recall | `Negative` | `hypothesis_supported = false` | Improved `+40.2 pp` over v0.1.0 (`24.3% -> 64.4%`, beating Hopfield `58.7%`), still trailed `no_attractor` (`71.2%`). |
+| **H4_v2** Decoupled logit-aware self-model | `Negative` | `hypothesis_supported = false` | Detached calibration head collapsed (`AUROC = 0.500`, `ECE = 0.717`) vs direct softmax (`0.916`, `0.063`). |
 
 ---
 

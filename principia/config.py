@@ -59,11 +59,13 @@ class PrincipiaConfig:
     attractor_beta: float = 4.0
     attractor_steps: int = 2
     attractor_blend: float = 0.25
+    attractor_mode: str = "per_step"  # "per_step" (legacy) or "post_integration"
 
     # PRINCIPIA-TELOS: Bounded recursive self-modelling
     max_recursion_depth: int = 3
     recursion_halt_tol: float = 1e-3
     uncertainty_halt_threshold: float = 0.15
+    self_model_decoupled: bool = False  # if True, self_model observes without perturbing GRUCell recurrence
 
     # PRINCIPIA-HOMEOSTASIS: Self-maintaining computation
     target_activity: float = 0.25

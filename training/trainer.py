@@ -75,8 +75,9 @@ def train_sequence_classifier(
                 if isinstance(model, PrincipiaAgent) and model.self_model is not None and info.get("last_aux", {}).get("self_preds") is not None:
                     preds = info["last_aux"]["self_preds"]
                     correct = (logits.detach().argmax(dim=-1) == yb).float()
+                    conf_key = "logit_confidence" if "logit_confidence" in preds else "confidence"
                     loss = loss + 0.35 * torch.nn.functional.binary_cross_entropy(
-                        preds["confidence"].clamp(1e-4, 1.0 - 1e-4), correct
+                        preds[conf_key].clamp(1e-4, 1.0 - 1e-4), correct
                     )
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
@@ -111,7 +112,8 @@ def evaluate_sequence_classifier(model: nn.Module, X_eval: np.ndarray, y_eval: n
     acc = float(np.mean(preds == y_eval))
 
     if isinstance(model, PrincipiaAgent) and model.self_model is not None and info.get("last_aux", {}).get("self_preds") is not None:
-        confs = info["last_aux"]["self_preds"]["confidence"].cpu().numpy()
+        preds = info["last_aux"]["self_preds"]
+        confs = (preds["logit_confidence"] if "logit_confidence" in preds else preds["confidence"]).cpu().numpy()
     elif isinstance(info, dict) and "confidence" in info:
         confs = info["confidence"].cpu().numpy()
     else:

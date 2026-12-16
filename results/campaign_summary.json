@@ -1188,5 +1188,191 @@
       "cpu_count": 8,
       "python_version": "3.12.10"
     }
+  },
+  "H3_v2": {
+    "experiment_id": "H3_v2_post_integration_attractor",
+    "seeds": [
+      11,
+      23,
+      37,
+      53,
+      71
+    ],
+    "metrics": {
+      "post_integration_attractor": {
+        "n": 5,
+        "mean": 0.6441666666666667,
+        "std": 0.05250661334007789,
+        "min": 0.5625,
+        "max": 0.7083333333333334,
+        "ci95_low": 0.5789710952146865,
+        "ci95_high": 0.7093622381186468
+      },
+      "no_attractor": {
+        "n": 5,
+        "mean": 0.7116666666666667,
+        "std": 0.03577029338555792,
+        "min": 0.6625,
+        "max": 0.75,
+        "ci95_low": 0.6672519811646331,
+        "ci95_high": 0.7560813521687002
+      }
+    },
+    "statistical_uncertainty": {
+      "n": 5,
+      "mean_diff": -0.06749999999999996,
+      "std_diff": 0.05020790110464024,
+      "ci95_low": -0.12984134322700674,
+      "ci95_high": -0.005158656772993174,
+      "cohens_d": -1.3444099138763157,
+      "p_value": 0.03969895440003102
+    },
+    "evidence_status": "Negative",
+    "hypothesis_supported": false,
+    "reproduction_command": "python -u scripts/run_v02_evolution.py",
+    "timestamp_utc": "2026-12-16T16:12:04.655760+00:00",
+    "architecture_version": "0.1.0",
+    "source_commit": "f8c92b9ee67b9db059046dfbf627537d1e092901",
+    "hardware": {
+      "os": "Windows-11-10.0.28120-SP0",
+      "machine": "ARM64",
+      "processor": "ARMv8 (64-bit) Family 8 Model 1 Revision 201, Qualcomm Technologies Inc",
+      "cpu_count": 8,
+      "python_version": "3.12.10"
+    }
+  },
+  "H4_v2": {
+    "experiment_id": "H4_v2_decoupled_calibrated_telos",
+    "seeds": [
+      11,
+      23,
+      37,
+      53,
+      71
+    ],
+    "metrics": {
+      "telos_v2_ece": {
+        "n": 5,
+        "mean": 0.7172314502434297,
+        "std": 0.10097679179917989,
+        "min": 0.587684001434933,
+        "max": 0.8198708965019746,
+        "ci95_low": 0.5918522032122709,
+        "ci95_high": 0.8426106972745885
+      },
+      "baseline_ece": {
+        "n": 5,
+        "mean": 0.06339133203029633,
+        "std": 0.018752379161561476,
+        "min": 0.03941899917342448,
+        "max": 0.0862608473409306,
+        "ci95_low": 0.040107177944718964,
+        "ci95_high": 0.0866754861158737
+      },
+      "telos_v2_auroc": {
+        "n": 5,
+        "mean": 0.5,
+        "std": 0.0,
+        "min": 0.5,
+        "max": 0.5,
+        "ci95_low": 0.5,
+        "ci95_high": 0.5
+      },
+      "baseline_auroc": {
+        "n": 5,
+        "mean": 0.9158848932533145,
+        "std": 0.038127203750225554,
+        "min": 0.855713533438652,
+        "max": 0.9595015576323987,
+        "ci95_low": 0.8685437170044799,
+        "ci95_high": 0.9632260695021491
+      },
+      "relative_ece_reduction": -10.314345783121368
+    },
+    "statistical_uncertainty": {
+      "ece_reduction": {
+        "n": 5,
+        "mean_diff": -0.6538401182131335,
+        "std_diff": 0.10257343374140432,
+        "ci95_low": -0.7812018580619744,
+        "ci95_high": -0.5264783783642926,
+        "cohens_d": -6.374361219704468,
+        "p_value": 0.00014071686738376625
+      },
+      "auroc_gain": {
+        "n": 5,
+        "mean_diff": -0.41588489325331446,
+        "std_diff": 0.038127203750225554,
+        "ci95_low": -0.46322606950214906,
+        "ci95_high": -0.36854371700447985,
+        "cohens_d": -10.907825708326543,
+        "p_value": 1.676514283886433e-05
+      }
+    },
+    "evidence_status": "Negative",
+    "hypothesis_supported": false,
+    "reproduction_command": "python -u scripts/run_v02_evolution.py",
+    "timestamp_utc": "2026-12-16T16:12:17.715062+00:00",
+    "architecture_version": "0.1.0",
+    "source_commit": "f8c92b9ee67b9db059046dfbf627537d1e092901",
+    "hardware": {
+      "os": "Windows-11-10.0.28120-SP0",
+      "machine": "ARM64",
+      "processor": "ARMv8 (64-bit) Family 8 Model 1 Revision 201, Qualcomm Technologies Inc",
+      "cpu_count": 8,
+      "python_version": "3.12.10"
+    }
+  },
+  "H5_v2": {
+    "experiment_id": "H5_v2_norm_preserving_recovery",
+    "seeds": [
+      11,
+      23,
+      37,
+      53,
+      71
+    ],
+    "metrics": {
+      "norm_preserving_post_damage": {
+        "n": 5,
+        "mean": 0.758,
+        "std": 0.08205181289892378,
+        "min": 0.63,
+        "max": 0.83,
+        "ci95_low": 0.6561192179360551,
+        "ci95_high": 0.8598807820639449
+      },
+      "unregulated_post_damage": {
+        "n": 5,
+        "mean": 0.681,
+        "std": 0.08862843787408195,
+        "min": 0.58,
+        "max": 0.8,
+        "ci95_low": 0.5709532594747135,
+        "ci95_high": 0.7910467405252866
+      }
+    },
+    "statistical_uncertainty": {
+      "n": 5,
+      "mean_diff": 0.077,
+      "std_diff": 0.04698403984333405,
+      "ci95_low": 0.018661609236360885,
+      "ci95_high": 0.13533839076363913,
+      "cohens_d": 1.6388543909113114,
+      "p_value": 0.021493238867436596
+    },
+    "evidence_status": "Verified",
+    "hypothesis_supported": true,
+    "reproduction_command": "python -u scripts/run_v02_evolution.py",
+    "timestamp_utc": "2026-12-16T16:12:17.775446+00:00",
+    "architecture_version": "0.1.0",
+    "source_commit": "f8c92b9ee67b9db059046dfbf627537d1e092901",
+    "hardware": {
+      "os": "Windows-11-10.0.28120-SP0",
+      "machine": "ARM64",
+      "processor": "ARMv8 (64-bit) Family 8 Model 1 Revision 201, Qualcomm Technologies Inc",
+      "cpu_count": 8,
+      "python_version": "3.12.10"
+    }
   }
 }

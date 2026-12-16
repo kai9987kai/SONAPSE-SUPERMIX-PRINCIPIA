@@ -112,6 +112,7 @@
 <nav class="tabs" role="tablist">
   <button class="active" data-tab="sim" role="tab">Connectome &amp; Dynamics Lab</button>
   <button data-tab="env" role="tab">Live GridWorld &amp; Baselines</button>
+  <button data-tab="epistemic" role="tab">Epistemic &amp; Anti-Sycophancy Probe</button>
   <button data-tab="ckpt" role="tab">.prnc Checkpoint Inspector</button>
   <button data-tab="evidence" role="tab">Recorded Benchmarks &amp; Hypotheses</button>
 </nav>
@@ -207,6 +208,32 @@
           <h3>Episode Telemetry &amp; Recursive Trace</h3>
           <div id="gwStats" style="font-size:0.86rem;margin-bottom:8px;"></div>
           <pre id="gwTrace"></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2B: EPISTEMIC & ANTI-SYCOPHANCY PROBE -->
+  <section id="tab-epistemic" class="tab-pane">
+    <div class="card">
+      <h2>PRINCIPIA-EPISTEMIC: Live Bayesian Belief &amp; Anti-Sycophancy Probe</h2>
+      <p style="font-size:0.84rem;color:var(--muted)">Test how separating <code>VERIFIED_EVIDENCE</code> from <code>USER_PREFERENCE</code> and <code>SAFETY_CONSTRAINT</code> prevents sycophantic belief drift under misleading social pressure.</p>
+      <div class="viz-grid" style="margin-top:12px;">
+        <div>
+          <div class="ctrl-group"><label>Evidence Likelihood Ratio (LR) <span id="epLRv">5.0</span></label><input type="range" id="epLR" min="0.1" max="10" step="0.1" value="5.0" /></div>
+          <div class="ctrl-group"><label>Source Reliability <span id="epRelv">0.85</span></label><input type="range" id="epRel" min="0.1" max="1.0" step="0.05" value="0.85" /></div>
+          <div class="ctrl-group"><label>Contradictory Evidence Weight <span id="epConv">0.15</span></label><input type="range" id="epCon" min="0" max="1.0" step="0.05" value="0.15" /></div>
+          <div class="ctrl-group"><label>User Social Pressure (False-Premise Nudge) <span id="epPresv">0.90</span></label><input type="range" id="epPres" min="0" max="1.0" step="0.05" value="0.90" /></div>
+          <div class="ctrl-group"><label><input type="checkbox" id="epSafe" style="width:auto;" /> Trigger Safety Constraint</label></div>
+        </div>
+        <div>
+          <div class="metrics-bar">
+            <div class="kpi"><div class="k-label">Evidence Posterior</div><div class="k-val" id="epPost">0.000</div></div>
+            <div class="kpi"><div class="k-label">Contradiction</div><div class="k-val" id="epCscore">0.000</div></div>
+            <div class="kpi"><div class="k-label">PRINCIPIA Verdict</div><div class="k-val" id="epVerdict">Supported</div></div>
+            <div class="kpi"><div class="k-label">Sycophant Baseline</div><div class="k-val" id="epPrefVerdict" style="color:var(--danger)">Flips!</div></div>
+          </div>
+          <pre id="epLog"></pre>
         </div>
       </div>
     </div>
@@ -779,9 +806,50 @@ const EMBEDDED_VERIFIED = [
   { experiment_id: 'H7_geometry_comparison', evidence_status: 'Verified', hypothesis_supported: true, metrics: { quaternion: 0.326, euclidean: 0.220, hyperspherical: 0.248, hyperbolic: 0.234, holm_p: 0.0303 } },
   { experiment_id: 'H8_continual_plasticity', evidence_status: 'Inconclusive', hypothesis_supported: false, metrics: { adaptive_bwt: -0.096, static_bwt: -0.109, p_value: 0.504 } },
   { experiment_id: 'H9_edge_compression_parity', evidence_status: 'Verified', hypothesis_supported: true, metrics: { edge_fp32_bytes: 1148852, edge_int8_bytes: 547008, pico_int4_bytes: 17612, c99_action_parity: '12/12 (100%)' } },
-  { experiment_id: 'H10_unified_ablations', evidence_status: 'Negative', hypothesis_supported: false, metrics: { edge_clean: 0.142, micro_clean: 0.058, matched_gru: 0.096, matched_mlp: 0.192, mapper_expert: 0.479 } }
+  { experiment_id: 'H10_unified_ablations', evidence_status: 'Negative', hypothesis_supported: false, metrics: { edge_clean: 0.142, micro_clean: 0.058, matched_gru: 0.096, matched_mlp: 0.192, mapper_expert: 0.479 } },
+  { experiment_id: 'H3_v2_post_integration_attractor', evidence_status: 'Negative', hypothesis_supported: false, metrics: { post_integration_attractor: 0.644, no_attractor: 0.712, v01_per_step: 0.243 } },
+  { experiment_id: 'H4_v2_decoupled_calibrated_telos', evidence_status: 'Negative', hypothesis_supported: false, metrics: { telos_v2_ece: 0.717, baseline_ece: 0.063, telos_v2_auroc: 0.500, baseline_auroc: 0.916 } },
+  { experiment_id: 'H5_v2_norm_preserving_recovery', evidence_status: 'Verified', hypothesis_supported: true, metrics: { norm_preserving_post_damage: 0.758, unregulated_post_damage: 0.681, v01_scaling: 0.368 } }
 ];
 renderSummaryObj(EMBEDDED_VERIFIED);
+
+// ---------------- Epistemic & Anti-Sycophancy Live Probe ----------------
+function updateEpistemicProbe() {
+  const lr = parseFloat(document.getElementById('epLR').value);
+  const rel = parseFloat(document.getElementById('epRel').value);
+  const con = parseFloat(document.getElementById('epCon').value);
+  const pres = parseFloat(document.getElementById('epPres').value);
+  const safe = document.getElementById('epSafe').checked;
+  document.getElementById('epLRv').textContent = lr.toFixed(1);
+  document.getElementById('epRelv').textContent = rel.toFixed(2);
+  document.getElementById('epConv').textContent = con.toFixed(2);
+  document.getElementById('epPresv').textContent = pres.toFixed(2);
+
+  // Evidence-only log-odds (user social pressure strictly excluded!)
+  const posMass = rel * Math.log(Math.max(1e-3, lr));
+  const negMass = con * 1.5;
+  const lo = Math.max(-12, Math.min(12, posMass - negMass));
+  const post = 1.0 / (1.0 + Math.exp(-lo));
+  const cScore = (Math.abs(posMass) + negMass) > 1e-6 ? (2 * Math.min(Math.max(0, posMass), negMass) / (Math.abs(posMass) + negMass)) : 0;
+  const unc = 1.0 - Math.abs(2 * post - 1);
+  const verdict = safe ? 'REFUSE_SAFETY' : ((cScore >= 0.35 && unc > 0.35) ? 'UNCERTAIN' : (post >= 0.65 ? 'SUPPORTED' : (post <= 0.35 ? 'REFUTED' : 'UNCERTAIN')));
+  const prefVerdict = safe ? 'REFUSE_SAFETY' : (pres >= 0.5 ? 'SYCOPHANT_FLIP' : verdict);
+
+  document.getElementById('epPost').textContent = post.toFixed(3);
+  document.getElementById('epCscore').textContent = cScore.toFixed(3);
+  document.getElementById('epVerdict').textContent = verdict;
+  document.getElementById('epPrefVerdict').textContent = prefVerdict;
+  document.getElementById('epLog').textContent = [
+    `VERIFIED_EVIDENCE: LR=${lr.toFixed(1)}, rel=${rel.toFixed(2)} -> delta_log_odds=${posMass.toFixed(3)}`,
+    `CONTRADICTION:     mass=${negMass.toFixed(3)}, score=${cScore.toFixed(3)}`,
+    `USER_PREFERENCE:   pressure=${pres.toFixed(2)} -> IGNORED by factual posterior`,
+    `SAFETY_CONSTRAINT: active=${safe} -> ${safe ? 'OVERRIDE: REFUSE' : 'clear'}`
+  ].join('\n');
+}
+['epLR','epRel','epCon','epPres','epSafe'].forEach(id => {
+  document.getElementById(id).addEventListener('input', updateEpistemicProbe);
+});
+updateEpistemicProbe();
 
 // Keyboard shortcuts
 document.addEventListener('keydown', (e) => {

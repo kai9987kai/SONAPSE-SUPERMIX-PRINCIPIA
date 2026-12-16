@@ -32,3 +32,10 @@ Every negative, null, or inconclusive finding from upstream integration audits a
    - `PRINCIPIA-NANO` achieved `0.0%` completion on 13×13 5-resource GridWorld (vs `27.1%` for `PRINCIPIA-PICO` at `17,612 B`).
 8. **H10 (`Negative`): Low-Budget GridWorld Navigation (`96` episodes, `8` epochs):**
    - On 48 locked `TEST0` episodes: `matched_mlp` (`19.2% ± 7.4%`) and `PRINCIPIA-EDGE` (`14.2% ± 3.4%`) beat `PRINCIPIA-MICRO` (`5.8% ± 4.0%`), `matched_gru` (`9.6% ± 4.8%`), and all `MICRO` ablations (`4.2%–6.7%`). At 96 training episodes, recurrent/field inductive biases underfit relative to a reactive MLP, and `MapperExpert` (`47.9%`) outperformed all learned models.
+
+## PRINCIPIA v0.2.0 Evolution Negative Findings (5 Seeds)
+
+1. **H3_v2 (`Negative`): Post-Integration Attractor Recall (`64.4%` vs `71.2%`):**
+   - Switching `AssociativeAttractorMemory` from `per_step` (`24.3%`) to `post_integration` (`64.4% ± 5.3%`) recovered `+40.2 pp` and beat `HopfieldBaseline` (`58.7%`), but still trailed `no_attractor` (`71.2% ± 3.6%`).
+2. **H4_v2 (`Negative`): Decoupled Logit-Aware Self-Model (`ECE 0.717`, `AUROC 0.500`):**
+   - Detached `logit_cal_net` collapsed to uninformative constant confidence (`AUROC = 0.500`, `ECE = 0.717`) compared to direct softmax confidence (`ECE = 0.063`, `AUROC = 0.916`).

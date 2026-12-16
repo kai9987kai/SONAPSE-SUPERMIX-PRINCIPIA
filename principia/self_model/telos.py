@@ -35,6 +35,31 @@ class FunctionalSelfModel(nn.Module):
         self.compute_gain_head = nn.Linear(bottleneck, 1)    # expected gain of another recursive step
         self.mem_rel_head = nn.Linear(bottleneck, 1)         # memory reliability logit
         self.context_head = nn.Linear(bottleneck, context_dim)
+        # Logit-aware epistemic calibration head: [max_prob, entropy_norm, margin, latent_delta] -> calibrated confidence
+        self.logit_cal_net = nn.Sequential(
+            nn.Linear(4, 16),
+            nn.Tanh(),
+            nn.Linear(16, 1),
+        )
+
+    def calibrate_from_logits(
+        self,
+        logits: torch.Tensor,
+        h: torch.Tensor,
+        h_prev: torch.Tensor | None = None,
+    ) -> torch.Tensor:
+        """Non-intrusive confidence estimator combining output distribution geometry and state stability."""
+        probs = torch.softmax(logits.detach(), dim=-1)
+        max_p = probs.max(dim=-1).values
+        ent = -(probs * torch.log(probs.clamp_min(1e-8))).sum(dim=-1) / max(1.0, float(torch.log(torch.tensor(float(probs.shape[-1])))))
+        if probs.shape[-1] >= 2:
+            top2 = torch.topk(probs, k=2, dim=-1).values
+            margin = top2[:, 0] - top2[:, 1]
+        else:
+            margin = max_p
+        delta = (h.detach() - h_prev.detach()).abs().mean(dim=-1) if h_prev is not None else torch.zeros_like(max_p)
+        feats = torch.stack([max_p, ent, margin, delta], dim=-1)
+        return torch.sigmoid(self.logit_cal_net(feats)).squeeze(-1)
 
     def forward(
         self,
