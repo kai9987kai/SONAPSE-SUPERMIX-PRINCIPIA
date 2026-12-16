@@ -1,0 +1,5 @@
+{
+  "baseline_kinds": ["mlp", "rnn", "gru", "lstm", "reservoir", "hopfield"],
+  "matching_criterion": "parameter_count_and_compute",
+  "seeds": [11, 23, 37, 53, 71]
+}

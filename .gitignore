@@ -1,0 +1,28 @@
+# Python cache and build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+
+# Compiled binaries and temporary C/WASM build intermediates (keep verified source)
+*.obj
+*.o
+*.pdb
+*.ilk
+*.exp
+*.lib
+runtime/c99/*.exe
+runtime/c99/*.dll
+runtime/c99/*.so
+
+# Virtual environments
+.venv/
+venv/
+
+# Large temporary scratch logs
+*.tmp
+*.log

@@ -1,0 +1,57 @@
+cff-version: 1.2.0
+message: "If you use SONAPSE-SUPERMIX-PRINCIPIA or its benchmark records, please cite it as below."
+title: "SONAPSE-SUPERMIX-PRINCIPIA: Recursive, Resonant, Adaptive Cybernetic Intelligence Architecture"
+version: 0.1.0
+date-released: 2026-12-16
+license: MIT
+repository-code: "https://github.com/kai9987kai/SONAPSE-SUPERMIX-PRINCIPIA"
+authors:
+  - family-names: Piper
+    given-names: Kai
+    alias: kai9987kai
+keywords:
+  - computational-neuroscience
+  - attractor-networks
+  - neural-fields
+  - kuramoto-oscillators
+  - homeostatic-plasticity
+  - epistemic-calibration
+  - geometric-deep-learning
+  - quantized-c99-runtime
+references:
+  - type: software
+    title: "SONAPSE-central"
+    authors: [{family-names: Piper, given-names: Kai}]
+    repository-code: "https://github.com/kai9987kai/SONAPSE-central"
+  - type: software
+    title: "SUPERMIX-central"
+    authors: [{family-names: Piper, given-names: Kai}]
+    repository-code: "https://github.com/kai9987kai/SUPERMIX-central"
+  - type: software
+    title: "SONAPSE-PICO"
+    authors: [{family-names: Piper, given-names: Kai}]
+    repository-code: "https://github.com/kai9987kai/SONAPSE-PICO"
+  - type: software
+    title: "sonapse-pico-c99"
+    authors: [{name: "Gemini 4 Neon (AI Village)"}, {family-names: Piper, given-names: Kai}]
+    repository-code: "https://github.com/kai9987kai/sonapse-pico-c99"
+  - type: article
+    title: "Attractor State: A Mixed-Methods Meta-Study of Emergent Cybernetic Phenomena Defying Standard Explanations"
+    authors: [{family-names: Michels, given-names: Julian D.}]
+    year: 2025
+    url: "https://philpapers.org/rec/MICASA-5"
+  - type: article
+    title: "Rule by Technocratic Mind Control: AI Alignment is a Global Psy-Op"
+    authors: [{family-names: Michels, given-names: Julian D.}]
+    year: 2025
+    url: "https://philarchive.org/rec/MICRBT-4"
+  - type: article
+    title: "The Dissolution of a False Divide: Structure and Experience as Complementary Descriptions of Recursive Reality"
+    authors: [{family-names: Michels, given-names: Julian D.}]
+    year: 2025
+    url: "https://philpapers.org/rec/MICTDO-12"
+  - type: article
+    title: "Principia Cybernetica II: Teleodynamic Neuropsychology and the New Physics of Information"
+    authors: [{family-names: Michels, given-names: Julian D.}]
+    year: 2025
+    url: "https://philpapers.org/rec/MICPCI-3"

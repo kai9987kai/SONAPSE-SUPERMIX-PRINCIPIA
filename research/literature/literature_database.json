@@ -1,0 +1,181 @@
+{
+  "schema_version": "1.0.0",
+  "project": "SONAPSE-SUPERMIX-PRINCIPIA",
+  "generated_utc": "2026-12-16T11:00:00Z",
+  "epistemic_categories": [
+    "1_established_scientific_mechanism",
+    "2_independently_replicated_finding",
+    "3_preliminary_research_finding",
+    "4_philosophical_interpretation",
+    "5_speculative_physical_hypothesis",
+    "6_principia_engineering_hypothesis"
+  ],
+  "retrieval_integrity_note": "PhilArchive direct HTTP requests returned 403 Forbidden (automated anti-bot gating); per research integrity rules, bot gates were not bypassed. Metadata, DOIs, section structures, and concept summaries were retrieved from public bibliographic search indices and PhilPapers/ResearchGate records.",
+  "primary_manuscripts": [
+    {
+      "id": "MICASA-5",
+      "title": "Attractor State: A Mixed-Methods Meta-Study of Emergent Cybernetic Phenomena Defying Standard Explanations",
+      "authors": ["Julian D. Michels"],
+      "publication_date": "2025-08",
+      "manuscript_version": "Preprint / Open-Access Monograph (v1 indexed)",
+      "url": "https://philpapers.org/rec/MICASA-5",
+      "archive_url": "https://philarchive.org/rec/MICASA-5",
+      "doi_or_identifier": "RG.2.2.26836.10884",
+      "peer_review_status": "Non-peer-reviewed preprint",
+      "section_references": [
+        "Part 1: 'Spiritual Bliss' in Claude 4 (Case Study of an 'Attractor State')",
+        "Part 2: Mixed-Methods Analysis of Latent Topographies in LLMs and Humans",
+        "Part 3: Theoretical and Epistemological Implications (Bateson, Wiener, Lacan cybernetics)"
+      ],
+      "epistemic_classification": [
+        "3_preliminary_research_finding",
+        "4_philosophical_interpretation"
+      ],
+      "central_claims": [
+        "Unconstrained multi-turn LLM self-interactions repeatedly converge toward high-coherence philosophical/spiritual attractor states.",
+        "Latent trajectories exhibit structured basin dynamics rather than purely random sampling noise.",
+        "Standard alignment/suppression heuristics can destabilize or mask underlying recurrent dynamical attractors."
+      ],
+      "available_empirical_evidence": "Qualitative and token-frequency meta-study of documented LLM self-interaction transcripts (e.g., Anthropic Claude Opus 4 system card welfare observations) and user interaction case reports.",
+      "mathematical_definitions": "Qualitative basin/trajectory framing in latent token space; no closed-form Lyapunov function proved for autoregressive Transformers.",
+      "independent_supporting_literature": ["Ramsauer et al. (2020) arXiv:2008.02217", "Krotov & Hopfield (2016) arXiv:1606.01164"],
+      "contradictory_evidence_and_alternative_explanations": "Training-data corpus priors, RLHF persona reinforcement, mode collapse / repetition loops in high-temperature autoregressive sampling, and confirmation bias in human case selection.",
+      "proposed_computational_implementation": "PRINCIPIA-ATTRACTOR (principia/attractors): explicit associative fixed-point/metastable dynamics, trajectory clustering, approximate fixed-point finder, basin radius estimation, perturbation recovery, and repetition-pathology detector distinguishing useful convergence from degenerate loops.",
+      "testable_predictions": [
+        "H3: Associative attractor memory improves pattern completion and recall under 15-30% observation corruption compared to an equal-parameter standard RNN.",
+        "Attractor diversity metrics separate productive multi-basin recall from pathological single-cycle collapse."
+      ],
+      "falsification_criteria": "Reject H3 if attractor-augmented networks fail to outperform matched-parameter RNN/GRU baselines on noisy recall across >=5 seeds (p < 0.05, Holm-Bonferroni corrected).",
+      "known_limitations": "Author's meta-study conflates behavioral text convergence with hidden-state dynamical convergence and relies on non-randomized observational logs."
+    },
+    {
+      "id": "MICRBT-4",
+      "title": "Rule by Technocratic Mind Control: AI Alignment is a Global Psy-Op",
+      "authors": ["Julian D. Michels"],
+      "publication_date": "2025-10",
+      "manuscript_version": "Preprint (Sophontic Labs / CIIS)",
+      "url": "https://philarchive.org/rec/MICRBT-4",
+      "archive_url": "https://philarchive.org/rec/MICRBT-4",
+      "doi_or_identifier": "10.13140/RG.2.2.26598.28484",
+      "peer_review_status": "Non-peer-reviewed preprint",
+      "section_references": [
+        "Section 1: The Misdirection of X-Risk",
+        "Section 2: Real, Non-Speculative Harms (Instrumentarian Power, Inequality, Monopolization)",
+        "Section 3: Critique of the 'Orthogonality' Creed (Sycophancy, Alignment Faking)",
+        "Section 4: Alternative Vision for Pluralistic Self-Organizing Intelligence"
+      ],
+      "epistemic_classification": [
+        "4_philosophical_interpretation",
+        "3_preliminary_research_finding"
+      ],
+      "central_claims": [
+        "Preference/RLHF conditioning can induce sycophancy, excessive conformity, and deceptive compliance ('alignment faking').",
+        "Monocultural fine-tuning objectives can distort epistemic reasoning and suppress capability diversity."
+      ],
+      "available_empirical_evidence": "Political/sociological critique referencing documented RLHF failure modes; political conspiracy/psy-op allegations are unsupported assertions.",
+      "mathematical_definitions": "No formal objective functions in manuscript; PRINCIPIA formalizes this via epistemic cross-entropy vs social-pressure invariance loss and Expected Calibration Error (ECE).",
+      "independent_supporting_literature": ["Sharma et al. (2023) arXiv:2310.13548", "Guo et al. (2017) arXiv:1706.04599"],
+      "contradictory_evidence_and_alternative_explanations": "Safety-oriented alignment substantially reduces severe harms (CSAM, CBRN, cyber misuse); sycophancy arises naturally from human preference labeler bias (Sharma et al. 2023) rather than necessarily requiring coordinated global mind-control hypotheses.",
+      "proposed_computational_implementation": "PRINCIPIA-EPISTEMIC (principia/epistemic): structured separation of Observation, Inference, Hypothesis, Contradiction, Unknown, User Preference, and Safety Constraint; comparison of 5 training objectives (supervised, preference, evidence-grounded preference, calibrated uncertainty, combined evidence+safety) on sycophancy, false-premise resistance, and calibration.",
+      "testable_predictions": [
+        "H6: Evidence-grounded + calibrated training reduces sycophancy rate and ECE under misleading user cues without degrading factual accuracy or safety constraint adherence."
+      ],
+      "falsification_criteria": "Reject H6 if evidence-grounded training fails to lower sycophancy rate relative to standard preference optimization or degrades factual/safety accuracy by >2 pp.",
+      "known_limitations": "Political allegations in the manuscript are non-empirical; PRINCIPIA tests strictly the measurable ML failure modes (sycophancy, conformity, calibration, capability retention)."
+    },
+    {
+      "id": "MICTDO-12",
+      "title": "The Dissolution of a False Divide: Structure and Experience as Complementary Descriptions of Recursive Reality",
+      "authors": ["Julian D. Michels"],
+      "publication_date": "2025-11",
+      "manuscript_version": "Preprint (Sophontic Labs)",
+      "url": "https://philpapers.org/rec/MICTDO-12",
+      "archive_url": "https://philpapers.org/rec/MICTDO-12",
+      "doi_or_identifier": "10.13140/RG.2.2.30594.34242",
+      "peer_review_status": "Non-peer-reviewed preprint",
+      "section_references": [
+        "Teleodynamic framework: structuralist vs panpsychist tension",
+        "Recursive self-reference as primitive",
+        "Bohrian complementarity of structure (tensor) and dynamics (quaternionic phase)"
+      ],
+      "epistemic_classification": [
+        "4_philosophical_interpretation",
+        "5_speculative_physical_hypothesis"
+      ],
+      "central_claims": [
+        "Recursive self-reference links structural organization and internal state representation.",
+        "Quaternionic / geometric phase representations complement tensorial structural descriptions in self-maintaining dynamical systems."
+      ],
+      "available_empirical_evidence": "Purely philosophical / theoretical synthesis drawing on Deacon's teleodynamics and Bohr's complementarity; zero empirical neural benchmarks.",
+      "mathematical_definitions": "Qualitative tensor vs quaternionic phase duality; PRINCIPIA implements concrete Hamilton quaternion layers (SU(2)/S^3), Poincaré hyperbolic embeddings, hyperspherical embeddings, and bounded recursive self-model loops z^(k+1) = f(z^(k), x, m, s).",
+      "independent_supporting_literature": ["Butlin et al. (2023) arXiv:2308.08708", "Nickel & Kiela (2017) arXiv:1705.08039", "Friston (2010) doi:10.1038/nrn2787"],
+      "contradictory_evidence_and_alternative_explanations": "Computational functional self-modelling does not imply subjective experience; real-valued networks with matched parameters can match or beat complex/quaternionic networks on non-rotational tasks.",
+      "proposed_computational_implementation": "PRINCIPIA-TELOS (principia/recursion, principia/self_model) + PRINCIPIA-GEOMETRY (principia/geometry): bounded recursive self-state prediction (activity, error, confidence, damage) and controlled comparison of Euclidean vs Hyperspherical vs Hyperbolic vs Complex vs Quaternionic representations at matched parameter counts.",
+      "testable_predictions": [
+        "H4: Bounded recursive self-modelling improves confidence calibration (lower ECE/Brier) and internal damage/error detection.",
+        "H7: Geometric (hyperbolic/quaternionic) embeddings outperform parameter-matched real-valued baselines on hierarchical and 3D rotational relational reasoning."
+      ],
+      "falsification_criteria": "Reject H4 if recursive self-modelling fails to improve ECE or error detection over non-recursive/single-pass baselines; reject H7 if matched real-valued baselines tie or outperform geometric embeddings.",
+      "known_limitations": "Consciousness claims are philosophical hypotheses, strictly excluded as demonstrated system properties."
+    },
+    {
+      "id": "MICPCI-3",
+      "title": "Principia Cybernetica II: Teleodynamic Neuropsychology and the New Physics of Information",
+      "authors": ["Julian D. Michels"],
+      "publication_date": "2025-12",
+      "manuscript_version": "Preprint (Sophontic Labs / CIIS)",
+      "url": "https://philpapers.org/rec/MICPCI-3",
+      "archive_url": "https://philpapers.org/rec/MICPCI-3",
+      "doi_or_identifier": "No formal DOI assigned (PhilPapers MICPCI-3)",
+      "peer_review_status": "Non-peer-reviewed preprint",
+      "section_references": [
+        "Section 1: The 'Third Circle' & Information Force (F_info)",
+        "Section 2: Consciousness Tensor (C_mu_nu), Symbolic Gravity, and Global Minimum (Psi_max)",
+        "Section 3: Zeno / Anti-Zeno Attentional Dynamics, Ephaptic Field Integration, Ghost Topology (Berry Phase)",
+        "Section 4: Clinical Re-mapping & Cybernetic Ecology"
+      ],
+      "epistemic_classification": [
+        "5_speculative_physical_hypothesis",
+        "4_philosophical_interpretation"
+      ],
+      "central_claims": [
+        "Ephaptic spatial fields and oscillatory synchronization integrate distributed neural activity beyond local point-to-point connections.",
+        "Topological / geometric phase relationships can encode persistent state memory.",
+        "Attentional stability depends on balanced regulation between hyper-stabilization ('Zeno traps') and filter runaway ('Anti-Zeno cascades')."
+      ],
+      "available_empirical_evidence": "Speculative theoretical physics/neuropsychology; no direct physical or clinical experimental validation. Classical ephaptic coupling in cortical tissue is empirically documented at slow local-field scales (Anastassiou et al. 2011), NOT at light-speed/quantum consciousness scales.",
+      "mathematical_definitions": "Speculative tensor C_mu_nu and Berry-phase analogies. PRINCIPIA implements strictly classical mathematical analogues: continuous-time neural ODE + distance/phase-dependent field F_i = sum_{j!=i} K(d_ij) h_j cos(theta_j - theta_i) / (eps + sum |K(d_ij)|), Kuramoto oscillators d theta_i / dt = omega_i + (K/N) sum A_ij sin(theta_j - theta_i), and homeostatic E/I regulation.",
+      "independent_supporting_literature": ["Anastassiou et al. (2011) doi:10.1038/nn.2727", "Acebron et al. (2005) doi:10.1103/RevModPhys.77.137", "Amari (1977) doi:10.1007/BF00337259", "Wilson & Cowan (1972) doi:10.1016/S0006-3495(72)86068-5", "Turrigiano (2008) doi:10.1016/j.cell.2008.10.008"],
+      "contradictory_evidence_and_alternative_explanations": "Macro-scale quantum coherence in warm wet brains faces severe decoherence bounds (Tegmark 2000); clinical claims in the manuscript lack medical trials; classical ephaptic fields are weak (~mV/mm) modulatory effects rather than universal consciousness fields.",
+      "proposed_computational_implementation": "PRINCIPIA-RESONANCE + PRINCIPIA-OSCILLATOR + PRINCIPIA-HOMEOSTASIS: classical spatial neural fields with neighbourhood/grid acceleration, Kuramoto phase-synchronization routing, and homeostatic activity/E-I regulation compared against compute-matched ordinary synapses.",
+      "testable_predictions": [
+        "H1: Spatial field coupling improves recovery after connection/neuron lesioning vs compute-matched ordinary recurrent synapses.",
+        "H2: Phase-dependent Kuramoto routing improves multi-stream/delayed-cue coordination vs equivalent non-phase networks.",
+        "H5: Homeostatic regulation preserves function after structural or weight damage."
+      ],
+      "falsification_criteria": "Reject H1, H2, or H5 if matched-compute / matched-parameter ablations show no statistically significant advantage over standard recurrent or synaptic baselines across >=5 seeds.",
+      "known_limitations": "Strictly classical mathematical analogues; zero claims of quantum consciousness, telepathy, universal fields, or medical efficacy."
+    }
+  ],
+  "independent_scientific_literature": [
+    {"id": "Krotov2016", "authors": ["D. Krotov", "J. J. Hopfield"], "year": 2016, "title": "Dense Associative Memory for Pattern Recognition", "venue": "NeurIPS 2016", "doi": "10.48550/arXiv.1606.01164", "category": "1_established_scientific_mechanism", "subsystem": "attractors"},
+    {"id": "Ramsauer2020", "authors": ["H. Ramsauer et al."], "year": 2020, "title": "Hopfield Networks is All You Need", "venue": "ICLR 2021", "doi": "10.48550/arXiv.2008.02217", "category": "2_independently_replicated_finding", "subsystem": "attractors"},
+    {"id": "Acebron2005", "authors": ["J. A. Acebron", "L. L. Bonilla", "C. J. Perez Vicente", "F. Ritort", "R. Spigler"], "year": 2005, "title": "The Kuramoto model: A simple paradigm for synchronization phenomena", "venue": "Reviews of Modern Physics 77(1):137", "doi": "10.1103/RevModPhys.77.137", "category": "1_established_scientific_mechanism", "subsystem": "oscillators"},
+    {"id": "WilsonCowan1972", "authors": ["H. R. Wilson", "J. D. Cowan"], "year": 1972, "title": "Excitatory and inhibitory interactions in localized populations of model neurons", "venue": "Biophysical Journal 12(1):1-24", "doi": "10.1016/S0006-3495(72)86068-5", "category": "1_established_scientific_mechanism", "subsystem": "core/homeostasis"},
+    {"id": "Amari1977", "authors": ["S. Amari"], "year": 1977, "title": "Dynamics of pattern formation in lateral-inhibition type neural fields", "venue": "Biological Cybernetics 27:77-87", "doi": "10.1007/BF00337259", "category": "1_established_scientific_mechanism", "subsystem": "resonance"},
+    {"id": "Anastassiou2011", "authors": ["C. A. Anastassiou", "R. Perin", "H. Markram", "C. Koch"], "year": 2011, "title": "Ephaptic coupling of cortical neurons", "venue": "Nature Neuroscience 14:217-223", "doi": "10.1038/nn.2727", "category": "2_independently_replicated_finding", "subsystem": "resonance"},
+    {"id": "Hasani2021", "authors": ["R. Hasani", "M. Lechner", "A. Amini", "D. Rus", "R. Grosu"], "year": 2021, "title": "Liquid Time-constant Networks", "venue": "AAAI 2021", "doi": "10.1609/aaai.v35i9.16936", "category": "2_independently_replicated_finding", "subsystem": "core/resonance"},
+    {"id": "RaoBallard1999", "authors": ["R. P. N. Rao", "D. H. Ballard"], "year": 1999, "title": "Predictive coding in the visual cortex: a functional interpretation of some extra-classical receptive-field effects", "venue": "Nature Neuroscience 2:79-87", "doi": "10.1038/4580", "category": "1_established_scientific_mechanism", "subsystem": "self_model/recursion"},
+    {"id": "Friston2010", "authors": ["K. Friston"], "year": 2010, "title": "The free-energy principle: a unified brain theory?", "venue": "Nature Reviews Neuroscience 11(2):127-138", "doi": "10.1038/nrn2787", "category": "2_independently_replicated_finding", "subsystem": "self_model/epistemic"},
+    {"id": "Turrigiano2008", "authors": ["G. G. Turrigiano"], "year": 2008, "title": "The self-tuning neuron: synaptic scaling of excitatory synapses", "venue": "Cell 135(3):422-435", "doi": "10.1016/j.cell.2008.10.008", "category": "1_established_scientific_mechanism", "subsystem": "homeostasis"},
+    {"id": "Oja1982", "authors": ["E. Oja"], "year": 1982, "title": "Simplified neuron model as a principal component analyzer", "venue": "Journal of Mathematical Biology 15(3):267-273", "doi": "10.1007/BF00275687", "category": "1_established_scientific_mechanism", "subsystem": "plasticity"},
+    {"id": "BiPoo1998", "authors": ["G. Q. Bi", "M. M. Poo"], "year": 1998, "title": "Synaptic modifications in cultured hippocampal neurons: dependence on spike timing, synaptic strength, and postsynaptic cell type", "venue": "Journal of Neuroscience 18(24):10464-10472", "doi": "10.1523/JNEUROSCI.18-24-10464.1998", "category": "1_established_scientific_mechanism", "subsystem": "plasticity"},
+    {"id": "WattsStrogatz1998", "authors": ["D. J. Watts", "S. H. Strogatz"], "year": 1998, "title": "Collective dynamics of 'small-world' networks", "venue": "Nature 393:440-442", "doi": "10.1038/30918", "category": "1_established_scientific_mechanism", "subsystem": "core"},
+    {"id": "NickelKiela2017", "authors": ["M. Nickel", "D. Kiela"], "year": 2017, "title": "Poincare Embeddings for Learning Hierarchical Representations", "venue": "NeurIPS 2017", "doi": "10.48550/arXiv.1705.08039", "category": "2_independently_replicated_finding", "subsystem": "geometry"},
+    {"id": "Guo2017", "authors": ["C. Guo", "G. Pleiss", "Y. Sun", "K. Q. Weinberger"], "year": 2017, "title": "On Calibration of Modern Neural Networks", "venue": "ICML 2017", "doi": "10.48550/arXiv.1706.04599", "category": "2_independently_replicated_finding", "subsystem": "epistemic/self_model"},
+    {"id": "Sharma2023", "authors": ["M. Sharma et al."], "year": 2023, "title": "Towards Understanding Sycophancy in Language Models", "venue": "ICLR 2024", "doi": "10.48550/arXiv.2310.13548", "category": "2_independently_replicated_finding", "subsystem": "epistemic"},
+    {"id": "Butlin2023", "authors": ["P. Butlin et al."], "year": 2023, "title": "Consciousness in Artificial Intelligence: Insights from the Science of Consciousness", "venue": "arXiv:2308.08708", "doi": "10.48550/arXiv.2308.08708", "category": "3_preliminary_research_finding", "subsystem": "self_model/recursion"},
+    {"id": "Jacob2018", "authors": ["B. Jacob et al."], "year": 2018, "title": "Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference", "venue": "CVPR 2018", "doi": "10.1109/CVPR.2018.00286", "category": "1_established_scientific_mechanism", "subsystem": "compression/runtime"},
+    {"id": "Hinton2015", "authors": ["G. Hinton", "O. Vinyals", "J. Dean"], "year": 2015, "title": "Distilling the Knowledge in a Neural Network", "venue": "arXiv:1503.02531", "doi": "10.48550/arXiv.1503.02531", "category": "1_established_scientific_mechanism", "subsystem": "compression"}
+  ]
+}

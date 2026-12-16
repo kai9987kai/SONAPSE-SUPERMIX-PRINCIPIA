@@ -1,0 +1,23 @@
+{
+  "tier": "EDGE",
+  "input_dim": 55,
+  "hidden_dim": 192,
+  "output_dim": 4,
+  "topology_family": "small_world",
+  "connection_density": 0.25,
+  "use_resonance": true,
+  "field_alpha": 0.35,
+  "field_kernel": "gaussian",
+  "field_accel": "knn",
+  "field_knn": 16,
+  "use_oscillators": true,
+  "kuramoto_coupling": 0.45,
+  "use_attractors": true,
+  "attractor_slots": 32,
+  "use_recursion": true,
+  "max_recursion_depth": 3,
+  "use_self_model": true,
+  "use_homeostasis": true,
+  "use_epistemic": true,
+  "quant_bits": 8
+}

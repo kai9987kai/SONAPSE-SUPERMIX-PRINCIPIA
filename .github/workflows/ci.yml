@@ -1,0 +1,38 @@
+name: PRINCIPIA CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test-python-and-c99:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+      - name: Compile C99 runtime (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          gcc -std=c99 -O2 -Wall -Wextra -Werror runtime/c99/principia_rt.c runtime/c99/principia_cli.c -lm -o runtime/c99/principia_cli
+      - name: Compile C99 runtime (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          gcc -std=c99 -O2 -Wall -Wextra -Werror runtime/c99/principia_rt.c runtime/c99/principia_cli.c -lm -o runtime/c99/principia_cli.exe
+      - name: Run pytest suite
+        run: |
+          python -m pytest -q
+      - name: Run deterministic smoke pipeline
+        run: |
+          python -m principia.cli smoke
